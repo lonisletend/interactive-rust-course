@@ -4,13 +4,13 @@
     "title": "交互式 Rust 实战课程（面向有编程经验的开发者）",
     "rust_edition": "2024",
     "min_rustc": "1.85.0",
-    "total_lessons": 24
+    "total_lessons": 25
   },
   "stages": [
     {
       "id": 1,
-      "title": "阶段一：快速起手与所有权心智模型",
-      "lessons": ["01", "02", "03", "04", "05", "06"]
+      "title": "阶段一：基础语法、工具链与所有权心智模型",
+      "lessons": ["00", "01", "02", "03", "04", "05", "06"]
     },
     {
       "id": 2,
@@ -34,6 +34,18 @@
     }
   ],
   "lessons": [
+    {
+      "id": "00",
+      "slug": "00-rust-syntax-basics",
+      "dir": "curriculum/00-rust-syntax-basics",
+      "stage": 1,
+      "title": "Rust 基础语法速通",
+      "milestone": false,
+      "estimated_minutes": 40,
+      "external_crates": [],
+      "topics": ["scalar-types", "tuples", "arrays", "functions", "control-flow", "ranges", "macros", "modules"],
+      "status": "ready"
+    },
     {
       "id": "01",
       "slug": "01-hello-cargo",
