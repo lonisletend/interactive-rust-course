@@ -1,0 +1,326 @@
+{
+  "course": {
+    "name": "interactive-rust-course",
+    "title": "交互式 Rust 实战课程（面向有编程经验的开发者）",
+    "rust_edition": "2024",
+    "min_rustc": "1.85.0",
+    "total_lessons": 24
+  },
+  "stages": [
+    {
+      "id": 1,
+      "title": "阶段一：快速起手与所有权心智模型",
+      "lessons": ["01", "02", "03", "04", "05", "06"]
+    },
+    {
+      "id": 2,
+      "title": "阶段二：抽象、错误处理与函数式风格",
+      "lessons": ["07", "08", "09", "10", "11", "12"]
+    },
+    {
+      "id": 3,
+      "title": "阶段三：智能指针与多线程并发",
+      "lessons": ["13", "14", "15", "16"]
+    },
+    {
+      "id": 4,
+      "title": "阶段四：现代异步编程与 Tokio",
+      "lessons": ["17", "18", "19", "20"]
+    },
+    {
+      "id": 5,
+      "title": "阶段五：元编程、底层控制与性能调优",
+      "lessons": ["21", "22", "23", "24"]
+    }
+  ],
+  "lessons": [
+    {
+      "id": "01",
+      "slug": "01-hello-cargo",
+      "dir": "curriculum/01-hello-cargo",
+      "stage": 1,
+      "title": "工具链、Cargo 与表达式思维",
+      "milestone": false,
+      "estimated_minutes": 40,
+      "external_crates": [],
+      "topics": ["cargo", "edition-2024", "immutability", "shadowing", "expressions", "control-flow"],
+      "status": "ready"
+    },
+    {
+      "id": "02",
+      "slug": "02-ownership-move",
+      "dir": "curriculum/02-ownership-move",
+      "stage": 1,
+      "title": "所有权与移动语义",
+      "milestone": false,
+      "estimated_minutes": 45,
+      "external_crates": [],
+      "topics": ["ownership", "move", "copy", "clone", "raii", "drop"],
+      "status": "ready"
+    },
+    {
+      "id": "03",
+      "slug": "03-borrowing-slices",
+      "dir": "curriculum/03-borrowing-slices",
+      "stage": 1,
+      "title": "借用、引用与切片",
+      "milestone": false,
+      "estimated_minutes": 50,
+      "external_crates": [],
+      "topics": ["borrowing", "references", "nll", "slices", "str", "borrow-checker"],
+      "status": "ready"
+    },
+    {
+      "id": "04",
+      "slug": "04-structs-methods",
+      "dir": "curriculum/04-structs-methods",
+      "stage": 1,
+      "title": "结构体、方法与组合思维",
+      "milestone": false,
+      "estimated_minutes": 45,
+      "external_crates": [],
+      "topics": ["struct", "impl", "methods", "associated-functions", "default", "builder"],
+      "status": "ready"
+    },
+    {
+      "id": "05",
+      "slug": "05-enums-pattern-matching",
+      "dir": "curriculum/05-enums-pattern-matching",
+      "stage": 1,
+      "title": "枚举、模式匹配与代数数据类型",
+      "milestone": false,
+      "estimated_minutes": 45,
+      "external_crates": [],
+      "topics": ["enum", "match", "option", "if-let", "let-else", "exhaustiveness"],
+      "status": "ready"
+    },
+    {
+      "id": "06",
+      "slug": "06-milestone-minigrep",
+      "dir": "curriculum/06-milestone-minigrep",
+      "stage": 1,
+      "title": "【里程碑实战 1】命令行文本搜索工具（Mini-Grep）",
+      "milestone": true,
+      "estimated_minutes": 60,
+      "external_crates": [],
+      "topics": ["modules", "cli-args", "file-io", "ownership-design", "slices", "testing"],
+      "status": "ready"
+    },
+    {
+      "id": "07",
+      "slug": "07-collections-strings",
+      "dir": "curriculum/07-collections-strings",
+      "stage": 2,
+      "title": "集合类型与字符串深潜",
+      "milestone": false,
+      "estimated_minutes": 45,
+      "external_crates": [],
+      "topics": ["vec", "hashmap", "entry-api", "string", "utf8", "pathbuf"],
+      "status": "ready"
+    },
+    {
+      "id": "08",
+      "slug": "08-error-handling",
+      "dir": "curriculum/08-error-handling",
+      "stage": 2,
+      "title": "工业级错误处理",
+      "milestone": false,
+      "estimated_minutes": 50,
+      "external_crates": ["thiserror", "anyhow"],
+      "topics": ["result", "question-mark", "from-error", "custom-error", "thiserror", "anyhow"],
+      "status": "ready"
+    },
+    {
+      "id": "09",
+      "slug": "09-generics-traits",
+      "dir": "curriculum/09-generics-traits",
+      "stage": 2,
+      "title": "泛型、Trait 与多态",
+      "milestone": false,
+      "estimated_minutes": 55,
+      "external_crates": [],
+      "topics": ["generics", "traits", "monomorphization", "dyn-trait", "impl-trait", "std-traits"],
+      "status": "ready"
+    },
+    {
+      "id": "10",
+      "slug": "10-lifetimes-deep-dive",
+      "dir": "curriculum/10-lifetimes-deep-dive",
+      "stage": 2,
+      "title": "生命周期深入理解",
+      "milestone": false,
+      "estimated_minutes": 55,
+      "external_crates": [],
+      "topics": ["lifetimes", "elision", "static", "hrtb", "precise-capturing"],
+      "status": "ready"
+    },
+    {
+      "id": "11",
+      "slug": "11-closures-iterators",
+      "dir": "curriculum/11-closures-iterators",
+      "stage": 2,
+      "title": "闭包与迭代器（零成本抽象）",
+      "milestone": false,
+      "estimated_minutes": 45,
+      "external_crates": [],
+      "topics": ["closures", "fn-traits", "iterators", "lazy-evaluation", "collect"],
+      "status": "ready"
+    },
+    {
+      "id": "12",
+      "slug": "12-testing-engineering",
+      "dir": "curriculum/12-testing-engineering",
+      "stage": 2,
+      "title": "测试、文档与工程化组织",
+      "milestone": false,
+      "estimated_minutes": 45,
+      "external_crates": [],
+      "topics": ["unit-tests", "integration-tests", "doctests", "workspace", "features", "clippy"],
+      "status": "ready"
+    },
+    {
+      "id": "13",
+      "slug": "13-smart-pointers",
+      "dir": "curriculum/13-smart-pointers",
+      "stage": 3,
+      "title": "智能指针与内部可变性",
+      "milestone": false,
+      "estimated_minutes": 50,
+      "external_crates": [],
+      "topics": ["box", "rc", "arc", "cell", "refcell", "cow", "weak"],
+      "status": "ready"
+    },
+    {
+      "id": "14",
+      "slug": "14-threads-send-sync",
+      "dir": "curriculum/14-threads-send-sync",
+      "stage": 3,
+      "title": "多线程并发基础与 Send/Sync",
+      "milestone": false,
+      "estimated_minutes": 50,
+      "external_crates": [],
+      "topics": ["std-thread", "scoped-threads", "send", "sync", "data-race-freedom"],
+      "status": "ready"
+    },
+    {
+      "id": "15",
+      "slug": "15-locks-channels-atomics",
+      "dir": "curriculum/15-locks-channels-atomics",
+      "stage": 3,
+      "title": "共享状态、通道与原子操作",
+      "milestone": false,
+      "estimated_minutes": 55,
+      "external_crates": [],
+      "topics": ["mutex", "rwlock", "mpsc", "atomics", "memory-ordering"],
+      "status": "ready"
+    },
+    {
+      "id": "16",
+      "slug": "16-milestone-kv-store",
+      "dir": "curriculum/16-milestone-kv-store",
+      "stage": 3,
+      "title": "【里程碑实战 2】多线程内存 KV 存储引擎",
+      "milestone": true,
+      "estimated_minutes": 60,
+      "external_crates": [],
+      "topics": ["concurrent-kv", "rwlock", "trait-abstraction", "concurrency-testing"],
+      "status": "ready"
+    },
+    {
+      "id": "17",
+      "slug": "17-async-futures-pin",
+      "dir": "curriculum/17-async-futures-pin",
+      "stage": 4,
+      "title": "异步原理、Future 与 Pin",
+      "milestone": false,
+      "estimated_minutes": 55,
+      "external_crates": [],
+      "topics": ["async-await", "future", "pin", "unpin", "async-closures", "afit"],
+      "status": "ready"
+    },
+    {
+      "id": "18",
+      "slug": "18-tokio-runtime",
+      "dir": "curriculum/18-tokio-runtime",
+      "stage": 4,
+      "title": "Tokio 运行时与并发编排",
+      "milestone": false,
+      "estimated_minutes": 55,
+      "external_crates": ["tokio"],
+      "topics": ["tokio", "spawn", "spawn-blocking", "select", "join", "cancellation-safety"],
+      "status": "ready"
+    },
+    {
+      "id": "19",
+      "slug": "19-async-channels-net",
+      "dir": "curriculum/19-async-channels-net",
+      "stage": 4,
+      "title": "异步通信与网络编程",
+      "milestone": false,
+      "estimated_minutes": 55,
+      "external_crates": ["tokio"],
+      "topics": ["tokio-sync", "tcp", "framing", "graceful-shutdown"],
+      "status": "ready"
+    },
+    {
+      "id": "20",
+      "slug": "20-milestone-async-proxy",
+      "dir": "curriculum/20-milestone-async-proxy",
+      "stage": 4,
+      "title": "【里程碑实战 3】异步并发代理服务",
+      "milestone": true,
+      "estimated_minutes": 60,
+      "external_crates": ["tokio"],
+      "topics": ["async-service", "semaphore", "graceful-shutdown", "tokio-test"],
+      "status": "ready"
+    },
+    {
+      "id": "21",
+      "slug": "21-declarative-macros",
+      "dir": "curriculum/21-declarative-macros",
+      "stage": 5,
+      "title": "声明宏（macro_rules!）与卫生性",
+      "milestone": false,
+      "estimated_minutes": 45,
+      "external_crates": [],
+      "topics": ["macro-rules", "hygiene", "tt-muncher", "dsl"],
+      "status": "ready"
+    },
+    {
+      "id": "22",
+      "slug": "22-proc-macros-ecosystem",
+      "dir": "curriculum/22-proc-macros-ecosystem",
+      "stage": 5,
+      "title": "过程宏机制与主流生态实战",
+      "milestone": false,
+      "estimated_minutes": 50,
+      "external_crates": ["serde", "serde_json"],
+      "topics": ["proc-macro", "derive", "attribute-macro", "serde"],
+      "status": "ready"
+    },
+    {
+      "id": "23",
+      "slug": "23-unsafe-ffi",
+      "dir": "curriculum/23-unsafe-ffi",
+      "stage": 5,
+      "title": "Unsafe Rust 与 FFI 边界",
+      "milestone": false,
+      "estimated_minutes": 55,
+      "external_crates": [],
+      "topics": ["unsafe", "raw-pointers", "soundness", "ffi", "extern-c"],
+      "status": "ready"
+    },
+    {
+      "id": "24",
+      "slug": "24-layout-perf-idioms",
+      "dir": "curriculum/24-layout-perf-idioms",
+      "stage": 5,
+      "title": "内存布局、性能调优与地道 Rust 清单",
+      "milestone": false,
+      "estimated_minutes": 50,
+      "external_crates": [],
+      "topics": ["memory-layout", "zero-copy", "release-profile", "benchmarking", "effective-rust"],
+      "status": "ready"
+    }
+  ]
+}

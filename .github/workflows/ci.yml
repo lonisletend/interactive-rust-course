@@ -1,0 +1,45 @@
+name: Verify Rust Curriculum
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Rust stable toolchain with clippy & rustfmt
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+
+      - name: Cache Cargo registry & git index
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry/index/
+            ~/.cargo/registry/cache/
+            ~/.cargo/git/db/
+          key: ${{ runner.os }}-cargo-${{ hashFiles('curriculum/**/Cargo.toml') }}
+          restore-keys: |
+            ${{ runner.os }}-cargo-
+
+      - name: Syntax check all bash scripts
+        run: |
+          bash -n scripts/verify_curriculum.sh
+          bash -n .agents/skills/rust-course-init/scripts/check_env.sh
+          bash -n .agents/skills/rust-course-init/scripts/init_progress.sh
+          bash -n .agents/skills/rust-course-learn/scripts/setup_exercise.sh
+          bash -n .agents/skills/rust-course-learn/scripts/verify_exercise.sh
+          bash -n .agents/skills/rust-course-learn/scripts/checkpoint.sh
+
+      - name: Verify environment check script
+        run: bash .agents/skills/rust-course-init/scripts/check_env.sh
+
+      - name: Verify all 24 curriculum lessons (examples, raw exercises, solutions & strict clippy)
+        run: ./scripts/verify_curriculum.sh
