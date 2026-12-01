@@ -1,20 +1,23 @@
 {
   "schema_version": 1,
   "initialized_at": "2026-12-01T22:19:11+08:00",
-  "updated_at": "2026-12-02T01:56:42+08:00",
+  "updated_at": "2026-12-02T02:22:04+08:00",
   "current_lesson": "00",
-  "current_stage": "exercising",
+  "current_stage": "source_study",
   "completed_lessons": [],
   "lessons": {
     "00": {
-      "stage": "exercising",
+      "stage": "source_study",
       "quiz_completed": true,
       "exercises_ac": true,
-      "source_study_done": false,
+      "source_study_done": true,
       "summary_done": false,
-      "updated_at": "2026-12-02T01:56:42+08:00"
+      "updated_at": "2026-12-02T02:22:04+08:00"
     }
   },
-  "studied_source_refs": [],
+  "studied_source_refs": [
+    "askoala:crates/askoala-protocol/src/lib.rs:L1-L10",
+    "askoala:crates/askoala-protocol/src/limits.rs:L1-L11,L129-L143"
+  ],
   "weak_topics": []
 }
