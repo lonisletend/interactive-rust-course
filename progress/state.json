@@ -1,18 +1,18 @@
 {
   "schema_version": 1,
   "initialized_at": "2026-12-01T22:19:11+08:00",
-  "updated_at": "2026-12-02T00:21:41+08:00",
+  "updated_at": "2026-12-02T01:56:42+08:00",
   "current_lesson": "00",
-  "current_stage": "quiz_and_qa",
+  "current_stage": "exercising",
   "completed_lessons": [],
   "lessons": {
     "00": {
-      "stage": "quiz_and_qa",
+      "stage": "exercising",
       "quiz_completed": true,
-      "exercises_ac": false,
+      "exercises_ac": true,
       "source_study_done": false,
       "summary_done": false,
-      "updated_at": "2026-12-02T00:21:41+08:00"
+      "updated_at": "2026-12-02T01:56:42+08:00"
     }
   },
   "studied_source_refs": [],
