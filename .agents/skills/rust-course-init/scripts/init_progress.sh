@@ -11,6 +11,7 @@ LINKED_REPO=""
 SET_LINKED_REPO=0
 AUTO_PUSH=""
 SET_AUTO_PUSH=0
+START_LESSON="00"
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
@@ -29,9 +30,16 @@ while [[ $# -gt 0 ]]; do
       SET_AUTO_PUSH=1
       shift 2
       ;;
+    --start-lesson)
+      START_LESSON="${2:-00}"
+      if [[ "$START_LESSON" =~ ^[0-9]+$ ]]; then
+        START_LESSON="$(printf '%02d' "$((10#$START_LESSON))")"
+      fi
+      shift 2
+      ;;
     *)
       echo "未知参数: $1" >&2
-      echo "用法: $0 [--linked-repo /abs/path | --clear-linked-repo] [--auto-push true|false]" >&2
+      echo "用法: $0 [--linked-repo /abs/path | --clear-linked-repo] [--auto-push true|false] [--start-lesson 00|01]" >&2
       exit 1
       ;;
   esac
@@ -61,11 +69,11 @@ else
   "schema_version": 1,
   "initialized_at": "${NOW_ISO}",
   "updated_at": "${NOW_ISO}",
-  "current_lesson": "01",
+  "current_lesson": "${START_LESSON}",
   "current_stage": "not_started",
   "completed_lessons": [],
   "lessons": {
-    "01": {
+    "${START_LESSON}": {
       "stage": "not_started",
       "quiz_completed": false,
       "exercises_ac": false,
@@ -77,7 +85,7 @@ else
   "weak_topics": []
 }
 EOF
-  echo "[INIT] 已创建学习进度状态文件: progress/state.json"
+  echo "[INIT] 已创建学习进度状态文件: progress/state.json (起点: Lesson ${START_LESSON})"
 fi
 
 # 2. 初始化 progress/log.md（若不存在）
@@ -87,7 +95,7 @@ if [[ ! -f "$LOG_FILE" ]]; then
 
 | 时间 | 课程 | 阶段 | 记录 |
 | :--- | :--- | :--- | :--- |
-| ${NOW_ISO} | 01 | init | 初始化学习环境与进度档案 |
+| ${NOW_ISO} | ${START_LESSON} | init | 初始化学习环境与进度档案 |
 EOF
   echo "[INIT] 已创建学习日志: progress/log.md"
 else

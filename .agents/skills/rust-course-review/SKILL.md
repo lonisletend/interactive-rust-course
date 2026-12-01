@@ -11,7 +11,7 @@ description: 查看交互式 Rust 课程进度看板、按错题本与薄弱点�
 
 1. 读取 `progress/state.json`、`curriculum/syllabus.json` 与 `.course-local.json`（若存在）。
 2. 以清晰的 Markdown 表格展示：
-   - 总体完成率（`已完成 / 已发布` 与 `已完成 / 总24课`）
+   - 总体完成率（`已完成 / 已发布` 与 `已完成 / 总课数`，总课数以 `curriculum/syllabus.json` 为准，当前共 25 课：00–24）
    - 当前所在课程与阶段断点
    - 各阶段状态（已完成 / 进行中 / 未开始 / 规划中）
    - 关联本地参考仓库状态与累计源码精读片段数

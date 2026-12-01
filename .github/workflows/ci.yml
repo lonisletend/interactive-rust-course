@@ -41,5 +41,5 @@ jobs:
       - name: Verify environment check script
         run: bash .agents/skills/rust-course-init/scripts/check_env.sh
 
-      - name: Verify all 24 curriculum lessons (examples, raw exercises, solutions & strict clippy)
+      - name: Verify all 25 curriculum lessons (examples, raw exercises, solutions & strict clippy)
         run: ./scripts/verify_curriculum.sh

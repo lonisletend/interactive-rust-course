@@ -43,9 +43,10 @@ bash .agents/skills/rust-course-init/scripts/check_env.sh
 
 ### 2. 询问可选配置（仅在首次初始化或用户要求修改时）
 
-向用户简洁确认两项配置：
-1. **是否关联本地真实 Rust 项目仓库（可选）**：如果有，请提供本地绝对路径（必须包含 `Cargo.toml` 或 `.rs` 源码；也可以留空跳过，随时可重新运行 init 绑定）。
-2. **Git 自动推送偏好**：每次完成学习阶段检查点时，除了自动本地 `git commit`，是否尝试自动 `git push`？（默认开启，若无写入权限或离线会自动降级为仅本地提交，不会阻塞学习）。
+向用户简洁确认三项配置：
+1. **起点课程**：默认从 **第 00 课（Rust 基础语法速通）** 开始；如果用户已熟悉 Rust 基础语法，可选择直接从 **第 01 课** 开始（`--start-lesson 01`）。
+2. **是否关联本地真实 Rust 项目仓库（可选）**：如果有，请提供本地绝对路径（必须包含 `Cargo.toml` 或 `.rs` 源码；也可以留空跳过，随时可重新运行 init 绑定）。
+3. **Git 自动推送偏好**：每次完成学习阶段检查点时，除了自动本地 `git commit`，是否尝试自动 `git push`？（默认开启，若无写入权限或离线会自动降级为仅本地提交，不会阻塞学习）。
 
 > 注意：如果检测到 `git remote` 指向原始上游仓库且用户尚未 Fork，友善提醒建议先 Fork 到自己账号下并配置 `origin`，以便跨设备推送学习进度。
 
@@ -55,16 +56,17 @@ bash .agents/skills/rust-course-init/scripts/check_env.sh
 
 ```bash
 bash .agents/skills/rust-course-init/scripts/init_progress.sh \
+  --start-lesson 00 \
   --auto-push true \
   [--linked-repo "/path/to/local/rust-project"]
 ```
 
 ### 4. 提交初始化记录并给出下一步指引
 
-- 如果是**全新初始化**：调用 checkpoint 脚本提交初始 `progress/` 与 `notes/` 文件：
+- 如果是**全新初始化**：调用 checkpoint 脚本提交初始 `progress/` 与 `notes/` 文件（`<start_id>` 默认为 `00`）：
   ```bash
   bash .agents/skills/rust-course-learn/scripts/checkpoint.sh \
-    --lesson "01" \
+    --lesson "<start_id>" \
     --stage "not_started" \
     --message "初始化学习环境与进度档案"
   ```
