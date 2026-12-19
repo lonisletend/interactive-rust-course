@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "initialized_at": "2026-12-01T22:19:11+08:00",
-  "updated_at": "2026-12-19T17:46:54+08:00",
+  "updated_at": "2026-12-19T17:59:38+08:00",
   "current_lesson": "02",
-  "current_stage": "exercising",
+  "current_stage": "source_study",
   "completed_lessons": [
     "00",
     "01"
@@ -28,12 +28,12 @@
       "completed_at": "2026-12-03T02:10:33+08:00"
     },
     "02": {
-      "stage": "exercising",
+      "stage": "source_study",
       "quiz_completed": true,
       "exercises_ac": true,
-      "source_study_done": false,
+      "source_study_done": true,
       "summary_done": false,
-      "updated_at": "2026-12-19T17:46:54+08:00"
+      "updated_at": "2026-12-19T17:59:38+08:00"
     }
   },
   "studied_source_refs": [
@@ -41,7 +41,9 @@
     "askoala:crates/askoala-protocol/src/limits.rs:L1-L11,L129-L143",
     "askoala:crates/askoala-plugin-runtime/src/external.rs:L850-L855",
     "askoala:crates/askoala-quicklinks/src/link.rs:L121-L131",
-    "askoala:crates/askoala-launch/src/index.rs:L201-L216"
+    "askoala:crates/askoala-launch/src/index.rs:L201-L216",
+    "askoala:crates/askoala-plugin-runtime/src/install.rs:L60-L79",
+    "askoala:crates/askoala-launch/src/desktop.rs:L195-L212"
   ],
   "weak_topics": []
 }

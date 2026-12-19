@@ -33,7 +33,7 @@ pub struct Packet {
 pub fn unpack_packet(packet: Packet) -> (u32, usize, String) {
     // let _ = packet;
     // todo!("不克隆 payload，返回 (seq, payload字节长度, payload)")
-    (packet.seq, (&packet.payload).len(), packet.payload)
+    (packet.seq, packet.payload.len(), packet.payload)
 }
 
 /// 任务 4：使用 `std::mem::take`（或 `std::mem::replace`）从可变引用中“掏出”所有权。
@@ -41,6 +41,5 @@ pub fn unpack_packet(packet: Packet) -> (u32, usize, String) {
 pub fn take_message(slot: &mut String) -> String {
     // let _ = slot;
     // todo!("用 std::mem::take 取出 slot 的所有权并留空")
-    let str = std::mem::take(slot);
-    str
+    std::mem::take(slot)
 }
